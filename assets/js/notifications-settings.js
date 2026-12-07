@@ -150,7 +150,7 @@ window.XBirdSettings = (function () {
         </div>
 
         <div class="col-lg-6">
-          <div class="xb-card mb-3">
+          <div class="xb-card">
             <h6 class="xb-card-title mb-3"><i data-lucide="palette"></i> Theme, Display &amp; Retention</h6>
             <div class="row g-3">
               <div class="col-sm-6">
@@ -184,18 +184,6 @@ window.XBirdSettings = (function () {
                 </label>
               </div>
             </div>
-          </div>
-
-          <div class="xb-card">
-            <h6 class="xb-card-title mb-2"><i data-lucide="info"></i> Prototype Information &amp; State Control</h6>
-            <p class="small text-secondary-custom mb-3">
-              <strong>XBird Cybersecurity Validation Platform — Interactive Static Prototype v1.0.0</strong><br/>
-              Runs completely client-side using HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js, Lucide, Web Crypto API, and <code>localStorage</code>.
-              Zero external requests, scanners, or file executions are performed.
-            </p>
-            <button type="button" class="xb-btn xb-btn-danger" id="settingsResetDemoBtn">
-              <i data-lucide="rotate-ccw"></i> Reset Demonstration Data
-            </button>
           </div>
         </div>
       </div>
@@ -233,12 +221,6 @@ window.XBirdSettings = (function () {
     root.querySelector('#setRetentionSelect')?.addEventListener('change', (e) => {
       XBirdStore.updateSettings({ retentionDays: Number(e.target.value) });
       XBirdNav.showToast(`Retention policy set to ${e.target.value} days (demo).`);
-    });
-
-    root.querySelector('#settingsResetDemoBtn')?.addEventListener('click', () => {
-      XBirdStore.resetDemoData();
-      XBirdNav.showToast('All demonstration data and preferences restored to defaults.');
-      render(root);
     });
   }
 
