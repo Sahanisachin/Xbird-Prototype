@@ -1,0 +1,88 @@
+/* ==========================================================================
+   XBird Responsive Layout Rules — Desktop, Laptop, Tablet, Mobile
+   ========================================================================== */
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.desktop-collapse-btn {
+  display: inline-flex;
+}
+
+@media (max-width: 1199px) {
+  .topbar-search-wrap {
+    width: 240px;
+  }
+  .app-content {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 991px) {
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .desktop-collapse-btn {
+    display: none;
+  }
+  .app-sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  body.sidebar-mobile-open .app-sidebar {
+    transform: translateX(0);
+  }
+  .app-main {
+    margin-left: 0 !important;
+  }
+  body.sidebar-collapsed .brand-text,
+  body.sidebar-collapsed .nav-label,
+  body.sidebar-collapsed .nav-section-title,
+  body.sidebar-collapsed .nav-badge,
+  body.sidebar-collapsed .sidebar-footer-text {
+    display: initial;
+  }
+}
+
+@media (max-width: 767px) {
+  .prototype-banner {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    padding: 0 8px;
+  }
+  .app-topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .topbar-search-wrap {
+    display: none;
+  }
+  .profile-name-text {
+    display: none;
+  }
+  .app-content {
+    padding: 14px;
+  }
+  .page-title {
+    font-size: 19px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .report-paper {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 479px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-actions {
+    width: 100%;
+  }
+  .page-actions .xb-btn {
+    flex: 1;
+  }
+}
